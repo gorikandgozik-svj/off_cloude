@@ -36,7 +36,7 @@ try {
         'Fetch' {
             Run-Native git @('submodule','update','--init')
             Assert-Sources
-            Write-Host 'All 11 pinned source revisions match. No third-party installer was run.'
+            Write-Host 'All pinned source revisions match. No third-party installer was run.'
         }
         'Scan' {
             Assert-Sources
@@ -100,6 +100,7 @@ try {
                 Run-Native uv @('run','artemis','mcp','--install','codex')
             } finally { Pop-Location }
             Write-Host 'DESIGN.md library is available in vendor/awesome-design-md. Choose a design per project.'
+            & (Join-Path $root 'setup-extensions.ps1') -Phase Install
             Write-Host 'Restart Codex. Review /hooks manually, configure ARTEMIS provider/device, and follow OFF-CLOUD.md.'
         }
         'Verify' {
@@ -125,6 +126,7 @@ try {
                 finally { Pop-Location }
             } else { $failed += 'uv' }
             if ($failed.Count) { throw ("Checks failed: " + ($failed -join ', ')) }
+            & (Join-Path $root 'setup-extensions.ps1') -Phase Verify
             Write-Host 'CLI checks passed. Functional integration tests remain separate; see OFF-CLOUD.md.'
         }
     }

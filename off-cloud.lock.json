@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "sources": [
     {
       "id": "artemis",
@@ -66,7 +66,55 @@
       "upstream": "vercel-labs/skills",
       "commit": "281623211e5a315d8c60dc08bf5cd911c1d8fd46",
       "path": "vendor/skills"
+    },
+    {
+      "id": "superpowers",
+      "upstream": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "path": "vendor/superpowers"
+    },
+    {
+      "id": "mcp-servers",
+      "upstream": "modelcontextprotocol/servers",
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "path": "vendor/mcp-servers"
+    },
+    {
+      "id": "get-shit-done",
+      "upstream": "gsd-build/get-shit-done",
+      "commit": "bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815",
+      "path": "vendor/get-shit-done"
+    },
+    {
+      "id": "autoresearch",
+      "upstream": "karpathy/autoresearch",
+      "commit": "228791fb499afffb54b46200aca536f79142f117",
+      "path": "vendor/autoresearch"
+    },
+    {
+      "id": "gstack",
+      "upstream": "garrytan/gstack",
+      "commit": "72eb8c3bb551ef44829173d2a48682c998e66b4e",
+      "path": "vendor/gstack"
+    },
+    {
+      "id": "trailofbits-skills",
+      "upstream": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "vendor/trailofbits-skills"
+    },
+    {
+      "id": "bmad-method",
+      "upstream": "bmad-code-org/BMAD-METHOD",
+      "commit": "6f79ae327c59d65be3ee502c0fd0fd625caa7978",
+      "path": "vendor/bmad-method"
+    },
+    {
+      "id": "gsd-core",
+      "upstream": "open-gsd/gsd-core",
+      "commit": "bbf5e4981cc491d723c72818ecf0da81019dc8ac",
+      "path": "vendor/gsd-core"
     }
   ],
-  "note": "Source snapshots only. Package registries and transitive dependencies are not fully locked. No Windows installation has been executed."
+  "note": "18 requested projects plus active GSD successor (19 source pins); package and transitive dependency versions not fully locked. Physical Windows installation unverified."
 }

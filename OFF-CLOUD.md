@@ -1,6 +1,6 @@
 # OFF CLOUD — Codex toolchain (Windows)
 
-11 upstream projects are referenced as pinned Git submodules. This commit is a portable bootstrap, **not evidence of installation on a physical Windows PC or in a hosted Codex session**. No secrets or user memory are included. Existing README is untouched.
+18 requested upstream projects plus the active GSD successor (19 source pins) are referenced as pinned Git submodules. This commit is a portable bootstrap, **not evidence of installation on a physical Windows PC or in a hosted Codex session**. No secrets or user memory are included. Existing README is untouched.
 
 ## Local Codex assisted setup
 
@@ -8,7 +8,7 @@ From the checked-out repository, run `./start-local-codex.ps1` in PowerShell wit
 
 ## Install on Windows
 
-Prerequisites: Git, Node.js (22.12+ recommended), uv, Codex CLI, and a signed-in Codex account. Install them through official distributions, open a new PowerShell window and ensure commands resolve. Do not change machine-wide execution policy. For Android, use an authorized test device or emulator and Android platform tools.
+Prerequisites: Git, Node.js 24+ (required by Sequential Thinking), uv, Codex CLI, and a signed-in Codex account. Install them through official distributions, open a new PowerShell window and ensure commands resolve. Do not change machine-wide execution policy. For Android, use an authorized test device or emulator and Android platform tools.
 
 ```powershell
 git clone https://github.com/gorikandgozik-svj/off_cloude.git
@@ -44,6 +44,10 @@ Review scanner reports and source code before Install. Static scans do not prove
 - Agent Reach: local upstream Python package via uv. Setup may prompt for optional connectors; use only authorized accounts and public/authorized data. Do not import browser cookies or secrets into Git.
 - SkillSpector: static scan via --no-llm; optional semantic analysis needs a configured model provider. Windows native wheel/policy issues may require WSL.
 - Skills: versioned npm CLI and Find Skills. Disable unreviewed automatic skill activation; evaluate requested permissions and code before installing further skills.
+
+## Additional extensions
+
+See [EXTENSIONS.md](EXTENSIONS.md) for the seven requested additions, the active GSD successor, installation commands, routing rules and separate functional tests. The main setup invokes setup-extensions.ps1 after the original toolchain; the extension script can also be run separately for existing installations.
 
 ## Functional acceptance tests (not performed yet)
 

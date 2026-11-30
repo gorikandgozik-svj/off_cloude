@@ -31,3 +31,27 @@
 [submodule "vendor/skills"]
 	path = vendor/skills
 	url = https://github.com/vercel-labs/skills.git
+[submodule "vendor/superpowers"]
+	path = vendor/superpowers
+	url = https://github.com/obra/superpowers.git
+[submodule "vendor/mcp-servers"]
+	path = vendor/mcp-servers
+	url = https://github.com/modelcontextprotocol/servers.git
+[submodule "vendor/get-shit-done"]
+	path = vendor/get-shit-done
+	url = https://github.com/gsd-build/get-shit-done.git
+[submodule "vendor/autoresearch"]
+	path = vendor/autoresearch
+	url = https://github.com/karpathy/autoresearch.git
+[submodule "vendor/gstack"]
+	path = vendor/gstack
+	url = https://github.com/garrytan/gstack.git
+[submodule "vendor/trailofbits-skills"]
+	path = vendor/trailofbits-skills
+	url = https://github.com/trailofbits/skills.git
+[submodule "vendor/bmad-method"]
+	path = vendor/bmad-method
+	url = https://github.com/bmad-code-org/BMAD-METHOD.git
+[submodule "vendor/gsd-core"]
+	path = vendor/gsd-core
+	url = https://github.com/open-gsd/gsd-core.git
