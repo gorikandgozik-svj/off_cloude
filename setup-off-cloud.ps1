@@ -43,6 +43,8 @@ try {
             Need uv
             # Bootstrap scanner from the pinned NVIDIA source; review its code first.
             Run-Native uv @('tool','install','--python','3.13','--with','mcp',(Join-Path $vendor 'skillspector'))
+            $uvBin = & uv tool dir --bin
+            if ($LASTEXITCODE -eq 0 -and $uvBin) { $env:Path = "$uvBin;$env:Path" }
             Need skillspector
             Run-Native skillspector @('--version')
             $reportDir = Join-Path $env:LOCALAPPDATA 'OffCloud\reports'
@@ -68,6 +70,8 @@ try {
             if ((Read-Host 'Review the pinned sources and scanner reports first. Type INSTALL to proceed') -cne 'INSTALL') { throw 'Installation cancelled.' }
             $skillsSpec = Package-Spec 'skills'
             Run-Native npm @('install','-g',$skillsSpec,(Package-Spec 'playwright-cli'))
+            $npmBin = & npm prefix -g
+            if ($LASTEXITCODE -eq 0 -and $npmBin) { $env:Path = "$npmBin;$env:Path" }
             Need skills
             foreach ($id in @('taste-skill','agent-skills','imagegen-skills')) {
                 Run-Native skills @('add',(Join-Path $vendor $id),'--skill','*','-a','codex','-g','--copy','-y')
@@ -80,13 +84,15 @@ try {
             Run-Native playwright-cli @('install-browser','chromium')
             Run-Native uv @('tool','install','--python','3.13','--with','mcp',(Join-Path $vendor 'skillspector'))
             Run-Native uv @('tool','install',(Join-Path $vendor 'agent-reach'))
+            $uvBin = & uv tool dir --bin
+            if ($LASTEXITCODE -eq 0 -and $uvBin) { $env:Path = "$uvBin;$env:Path" }
             Need agent-reach
             Run-Native agent-reach @('setup')
             # Ponytail marketplace and Claude-Mem package are official distribution paths.
             # The marketplace can fetch a newer revision than the source snapshot.
             Run-Native codex @('plugin','marketplace','add','DietrichGebert/ponytail')
             Run-Native codex @('plugin','add','ponytail@ponytail')
-            Run-Native npx @('--yes',(Package-Spec 'claude-mem'),'install','--ide','codex-cli')
+            Run-Native npx @('--yes',(Package-Spec 'claude-mem'),'install','--setup','browser')
             # ARTEMIS initial setup may require a device, provider and interactive choices.
             Push-Location (Join-Path $vendor 'artemis')
             try {

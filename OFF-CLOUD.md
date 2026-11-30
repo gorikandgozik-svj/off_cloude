@@ -2,6 +2,10 @@
 
 11 upstream projects are referenced as pinned Git submodules. This commit is a portable bootstrap, **not evidence of installation on a physical Windows PC or in a hosted Codex session**. No secrets or user memory are included. Existing README is untouched.
 
+## Local Codex assisted setup
+
+From the checked-out repository, run `./start-local-codex.ps1` in PowerShell with the official Codex CLI installed and signed in. This starts a local Codex session with normal approvals and a detailed installation and test task. It does not connect a hosted chat to your PC, install a remote-access agent, or grant unrestricted permissions. Review prompts for network access, global configuration, and hooks. In Claude-Mem browser setup choose the provider yourself and avoid paid options unless wanted.
+
 ## Install on Windows
 
 Prerequisites: Git, Node.js (22.12+ recommended), uv, Codex CLI, and a signed-in Codex account. Install them through official distributions, open a new PowerShell window and ensure commands resolve. Do not change machine-wide execution policy. For Android, use an authorized test device or emulator and Android platform tools.
