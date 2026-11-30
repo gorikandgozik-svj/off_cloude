@@ -1,0 +1,33 @@
+[submodule "vendor/artemis"]
+	path = vendor/artemis
+	url = https://github.com/google/artemis.git
+[submodule "vendor/taste-skill"]
+	path = vendor/taste-skill
+	url = https://github.com/Leonxlnx/taste-skill.git
+[submodule "vendor/agent-skills"]
+	path = vendor/agent-skills
+	url = https://github.com/vercel-labs/agent-skills.git
+[submodule "vendor/awesome-design-md"]
+	path = vendor/awesome-design-md
+	url = https://github.com/VoltAgent/awesome-design-md.git
+[submodule "vendor/imagegen-skills"]
+	path = vendor/imagegen-skills
+	url = https://github.com/Leonxlnx/imagegen-skills.git
+[submodule "vendor/playwright-cli"]
+	path = vendor/playwright-cli
+	url = https://github.com/microsoft/playwright-cli.git
+[submodule "vendor/ponytail"]
+	path = vendor/ponytail
+	url = https://github.com/DietrichGebert/ponytail.git
+[submodule "vendor/claude-mem"]
+	path = vendor/claude-mem
+	url = https://github.com/thedotmack/claude-mem.git
+[submodule "vendor/agent-reach"]
+	path = vendor/agent-reach
+	url = https://github.com/Panniantong/Agent-Reach.git
+[submodule "vendor/skillspector"]
+	path = vendor/skillspector
+	url = https://github.com/NVIDIA/SkillSpector.git
+[submodule "vendor/skills"]
+	path = vendor/skills
+	url = https://github.com/vercel-labs/skills.git

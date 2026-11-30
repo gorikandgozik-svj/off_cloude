@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "id": "artemis",
+      "upstream": "google/artemis",
+      "commit": "351ca8422f7b5b54e80a9c1ce03a222e02415b6b",
+      "path": "vendor/artemis"
+    },
+    {
+      "id": "taste-skill",
+      "upstream": "Leonxlnx/taste-skill",
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "path": "vendor/taste-skill"
+    },
+    {
+      "id": "agent-skills",
+      "upstream": "vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "path": "vendor/agent-skills"
+    },
+    {
+      "id": "awesome-design-md",
+      "upstream": "VoltAgent/awesome-design-md",
+      "commit": "fcc70284932276d085f01ef9f83edde90b1258cb",
+      "path": "vendor/awesome-design-md"
+    },
+    {
+      "id": "imagegen-skills",
+      "upstream": "Leonxlnx/imagegen-skills",
+      "commit": "beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e",
+      "path": "vendor/imagegen-skills"
+    },
+    {
+      "id": "playwright-cli",
+      "upstream": "microsoft/playwright-cli",
+      "commit": "0083b63cac8b784c3fe163785b481c4734edbe26",
+      "path": "vendor/playwright-cli"
+    },
+    {
+      "id": "ponytail",
+      "upstream": "DietrichGebert/ponytail",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "path": "vendor/ponytail"
+    },
+    {
+      "id": "claude-mem",
+      "upstream": "thedotmack/claude-mem",
+      "commit": "a9db4e011bed14673170531e3ab6da488016e58e",
+      "path": "vendor/claude-mem"
+    },
+    {
+      "id": "agent-reach",
+      "upstream": "Panniantong/Agent-Reach",
+      "commit": "8d9ecc1f5521fe7d223cde782aaa4005695e2671",
+      "path": "vendor/agent-reach"
+    },
+    {
+      "id": "skillspector",
+      "upstream": "NVIDIA/SkillSpector",
+      "commit": "aadffa3c4284877924df1b63e559ec3e8318281c",
+      "path": "vendor/skillspector"
+    },
+    {
+      "id": "skills",
+      "upstream": "vercel-labs/skills",
+      "commit": "281623211e5a315d8c60dc08bf5cd911c1d8fd46",
+      "path": "vendor/skills"
+    }
+  ],
+  "note": "Source snapshots only. Package registries and transitive dependencies are not fully locked. No Windows installation has been executed."
+}
