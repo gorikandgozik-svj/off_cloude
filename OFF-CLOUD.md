@@ -62,3 +62,7 @@ See [EXTENSIONS.md](EXTENSIONS.md) for the seven requested additions, the active
 ## Reproducibility caveats
 
 Git submodule commit IDs are locked in `off-cloud.lock.json`. The npm package versions are read from these source checkouts; published package availability, transitive dependencies, marketplace plugin revision and runtime downloads are not fully pinned. Codex global settings, credentials, Android authorizations and memory data are machine-specific, and intentionally not published. No functional tests or Windows execution were performed by the author of this bootstrap.
+
+## Windows PowerShell troubleshooting
+
+Native commands such as uv report normal progress on stderr. When capturing streams in Windows PowerShell 5.1, the native command wrappers now use local Continue behavior and explicitly check the native exit code. A genuine nonzero exit still fails the stage. Do not interpret a progress message alone as a dependency failure. The scanner is installed without the optional MCP extra because this setup uses the standalone CLI; this also avoids adding an unrelated, unconstrained MCP dependency. If the old uv cache is locked, use a new per-session UV_CACHE_DIR and UV_LINK_MODE=copy. Do not disable antivirus or change system ACLs. This patch has not been executed on the user's Windows machine.

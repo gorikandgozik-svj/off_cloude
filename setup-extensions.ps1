@@ -7,8 +7,11 @@ $vendor=Join-Path $root 'vendor'
 $lock=Get-Content (Join-Path $root 'off-cloud.lock.json') -Raw | ConvertFrom-Json
 function Run([string]$Exe,[string[]]$ArgList) {
     if (-not (Get-Command $Exe -ErrorAction SilentlyContinue)) { throw "Missing $Exe" }
+    $ErrorActionPreference = 'Continue'
+    $PSNativeCommandUseErrorActionPreference = $false
     & $Exe @ArgList
-    if ($LASTEXITCODE -ne 0) { throw "$Exe failed ($LASTEXITCODE)" }
+    $exitCode = $LASTEXITCODE
+    if ($exitCode -ne 0) { throw "$Exe failed ($exitCode)" }
 }
 function Spec([string]$Path) {
     $p=Get-Content (Join-Path $vendor $Path) -Raw | ConvertFrom-Json

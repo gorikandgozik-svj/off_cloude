@@ -9,8 +9,15 @@ $vendor = Join-Path $root 'vendor'
 $manifest = Get-Content (Join-Path $root 'off-cloud.lock.json') -Raw | ConvertFrom-Json
 function Run-Native {
     param([string]$Command,[string[]]$Arguments)
+    $null = Get-Command $Command -ErrorAction Stop
+    # Windows PowerShell 5.1 can wrap native stderr in NativeCommandError
+    # when the caller redirects streams. uv writes normal progress to stderr.
+    # Limit Continue to this function and still fail on actual native exit codes.
+    $ErrorActionPreference = 'Continue'
+    $PSNativeCommandUseErrorActionPreference = $false
     & $Command @Arguments
-    if ($LASTEXITCODE -ne 0) { throw "$Command failed (exit $LASTEXITCODE)" }
+    $exitCode = $LASTEXITCODE
+    if ($exitCode -ne 0) { throw "$Command failed (exit $exitCode)" }
 }
 function Need([string]$Name) {
     if (-not (Get-Command $Name -ErrorAction SilentlyContinue)) { throw "Missing prerequisite: $Name. See OFF-CLOUD.md." }
@@ -42,7 +49,7 @@ try {
             Assert-Sources
             Need uv
             # Bootstrap scanner from the pinned NVIDIA source; review its code first.
-            Run-Native uv @('tool','install','--python','3.13','--with','mcp',(Join-Path $vendor 'skillspector'))
+            Run-Native uv @('tool','install','--python','3.13',(Join-Path $vendor 'skillspector'))
             $uvBin = & uv tool dir --bin
             if ($LASTEXITCODE -eq 0 -and $uvBin) { $env:Path = "$uvBin;$env:Path" }
             Need skillspector
@@ -82,7 +89,7 @@ try {
             Need playwright-cli
             Run-Native playwright-cli @('install','--skills=agents','--global')
             Run-Native playwright-cli @('install-browser','chromium')
-            Run-Native uv @('tool','install','--python','3.13','--with','mcp',(Join-Path $vendor 'skillspector'))
+            Run-Native uv @('tool','install','--python','3.13',(Join-Path $vendor 'skillspector'))
             Run-Native uv @('tool','install',(Join-Path $vendor 'agent-reach'))
             $uvBin = & uv tool dir --bin
             if ($LASTEXITCODE -eq 0 -and $uvBin) { $env:Path = "$uvBin;$env:Path" }
